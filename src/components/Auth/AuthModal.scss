@@ -1,0 +1,870 @@
+@use '../../styles/variables' as *;
+@use '../../styles/variables' as *;
+
+// Mode Selector (User/Admin)
+.login-mode-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  background: $light-gray;
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  color: #666;
+  font-size: 0.95rem;
+
+  &:hover {
+    background: rgba($primary-color, 0.1);
+    color: $primary-color;
+  }
+
+  &.active {
+    background: $primary-color;
+    color: $white;
+    box-shadow: 0 4px 15px rgba($primary-color, 0.3);
+  }
+}
+
+// Admin hint
+.admin-hint {
+  background: rgba($primary-color, 0.1);
+  border: 1px solid rgba($primary-color, 0.3);
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  
+  small {
+    color: $secondary-color;
+    font-weight: 500;
+  }
+}
+
+// Admin button style
+.btn--admin {
+  background: $secondary-color !important;
+  
+  &:hover:not(:disabled) {
+    background: darken($secondary-color, 10%) !important;
+  }
+}
+
+// ... остальной код стилей ...
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: $white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: $light-gray;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: $text-color;
+  transition: $transition;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: #ffebee;
+    color: #f44336;
+    transform: rotate(90deg);
+  }
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  h2 {
+    font-size: 2rem;
+    color: $secondary-color;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #666;
+    font-size: 1rem;
+  }
+}
+
+.auth-form {
+  .form-group {
+    margin-bottom: 20px;
+    position: relative;
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: $secondary-color;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: $font-main;
+      font-size: 1rem;
+      transition: $transition;
+      background: $light-gray;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        background: $white;
+        box-shadow: 0 4px 15px rgba($primary-color, 0.1);
+      }
+
+      &.input-error {
+        border-color: #f44336 !important;
+        background: #ffebee !important;
+      }
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .error-message {
+      display: block;
+      color: #f44336;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      font-weight: 500;
+      animation: shake 0.3s ease;
+    }
+  }
+
+  .btn--submit {
+    width: 100%;
+    padding: 16px;
+    background: $primary-color;
+    color: $white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    &:hover:not(:disabled) {
+      background: darken($primary-color, 10%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba($primary-color, 0.3);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .loader {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+
+  .auth-error {
+    background: #ffebee;
+    color: #f44336;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .auth-success {
+    text-align: center;
+    padding: 40px 20px;
+
+    .success-icon {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      color: #4CAF50;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+    }
+  }
+
+  .auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+    font-size: 0.95rem;
+
+    button {
+      background: none;
+      border: none;
+      color: $primary-color;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .login-type-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .login-type-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px;
+    background: $light-gray;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+    font-size: 0.85rem;
+
+    &:hover {
+      background: $white;
+      border-color: $primary-color;
+    }
+
+    &.active {
+      background: $primary-color;
+      color: $white;
+      border-color: $primary-color;
+    }
+  }
+}
+
+// Profile Modal
+.profile-modal {
+  .profile-content {
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      color: $white;
+
+      .avatar-icon {
+        font-size: 2.5rem;
+      }
+
+      .avatar-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-top: 5px;
+      }
+    }
+
+    .profile-info {
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        label {
+          color: #666;
+          font-weight: 500;
+        }
+
+        .info-value {
+          color: $secondary-color;
+          font-weight: 600;
+          text-align: right;
+        }
+
+        input {
+          padding: 8px 12px;
+          border: 2px solid #e0e0e0;
+          border-radius: 6px;
+          font-family: $font-main;
+          font-size: 0.95rem;
+          width: 60%;
+
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+          }
+        }
+      }
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+
+      .btn {
+        flex: 1;
+        min-width: 140px;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: $transition;
+
+        &--save {
+          background: #4CAF50;
+          color: $white;
+
+          &:hover {
+            background: darken(#4CAF50, 10%);
+          }
+        }
+
+        &--cancel {
+          background: #f44336;
+          color: $white;
+
+          &:hover {
+            background: darken(#f44336, 10%);
+          }
+        }
+
+        &--edit {
+          background: $primary-color;
+          color: $white;
+
+          &:hover {
+            background: darken($primary-color, 10%);
+          }
+        }
+
+        &--logout {
+          background: $secondary-color;
+          color: $white;
+
+          &:hover {
+            background: darken($secondary-color, 10%);
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 30px 20px;
+    width: 95%;
+  }
+
+  .auth-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .login-type-selector {
+    flex-direction: column;
+  }
+
+  .login-type-btn {
+    width: 100%;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+// Стили для инпута с маской
+.input-with-mask {
+  &::placeholder {
+    color: #aaa;
+    font-style: italic;
+  }
+  
+  &:focus {
+    border-color: $primary-color !important;
+    box-shadow: 0 4px 15px rgba($primary-color, 0.1) !important;
+  }
+}
+
+// Анимация появления
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 30px 20px;
+    width: 95%;
+  }
+
+  .auth-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .login-type-selector {
+    flex-direction: column;
+  }
+
+  .login-type-btn {
+    width: 100%;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+// ... существующие стили ...
+
+// Стили для аватара с фото
+.profile-avatar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $white;
+  border: 4px solid $white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: $transition;
+
+  .avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar-icon {
+    font-size: 3rem;
+  }
+
+  .avatar-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 5px;
+  }
+}
+
+.avatar-controls {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-upload-btn {
+  background: $primary-color;
+  color: $white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: $transition;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    background: darken($primary-color, 10%);
+    transform: translateY(-2px);
+  }
+}
+
+.avatar-remove-btn {
+  background: #f44336;
+  color: $white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: $transition;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    background: darken(#f44336, 10%);
+    transform: translateY(-2px);
+  }
+}
+
+.avatar-hint {
+  font-size: 0.8rem;
+  color: #999;
+  text-align: center;
+}
+
+// Адаптивность для аватара
+@media (max-width: 768px) {
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+
+    .avatar-icon {
+      font-size: 2.5rem;
+    }
+  }
+}
+// Profile Modal Large
+.profile-modal-large {
+  max-width: 700px;
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 15px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #666;
+  transition: $transition;
+
+  &:hover {
+    color: $primary-color;
+  }
+
+  &.active {
+    color: $primary-color;
+    border-bottom-color: $primary-color;
+  }
+}
+
+// Appointments Content
+.appointments-content {
+  .appointments-title {
+    font-size: 1.3rem;
+    color: $secondary-color;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+}
+
+.no-appointments {
+  text-align: center;
+  padding: 60px 20px;
+
+  .no-appointments-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+  }
+
+  .btn--make-appointment {
+    background: $primary-color;
+    color: $white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      background: darken($primary-color, 10%);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.appointment-card {
+  background: $light-gray;
+  border-radius: 12px;
+  padding: 20px;
+  border-left: 4px solid $primary-color;
+  transition: $transition;
+
+  &.active {
+    border-left-color: #4CAF50;
+  }
+
+  &.completed {
+    border-left-color: #999;
+    opacity: 0.7;
+  }
+
+  &.cancelled {
+    border-left-color: #f44336;
+    opacity: 0.6;
+  }
+
+  &:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.appointment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.appointment-doctor {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  .doctor-icon {
+    font-size: 1.8rem;
+  }
+
+  strong {
+    display: block;
+    color: $secondary-color;
+    font-size: 1.1rem;
+    margin-bottom: 3px;
+  }
+
+  .doctor-specialty {
+    color: $primary-color;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  &.active {
+    background: #4CAF50;
+    color: white;
+  }
+
+  &.completed {
+    background: #999;
+    color: white;
+  }
+
+  &.cancelled {
+    background: #f44336;
+    color: white;
+  }
+}
+
+.appointment-details {
+  margin-bottom: 15px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: $text-color;
+
+  .detail-icon {
+    font-size: 1.1rem;
+  }
+
+  .services-list {
+    flex: 1;
+  }
+
+  .appointment-price {
+    font-weight: 700;
+    color: $primary-color;
+    font-size: 1.1rem;
+  }
+}
+
+.appointment-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #888;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+}
+
+.appointment-id {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .profile-modal-large {
+    max-width: 95%;
+  }
+
+  .appointment-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .appointment-footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

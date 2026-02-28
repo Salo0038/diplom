@@ -1,0 +1,149 @@
+@use '../../styles/variables' as *;
+
+.news-subscribe {
+  padding: 80px 0;
+  background: linear-gradient(135deg, $primary-color 0%, darken($primary-color, 15%) 100%);
+
+  .subscribe-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .subscribe-content {
+    flex: 1;
+    min-width: 300px;
+
+    h2 {
+      font-size: 2rem;
+      color: $white;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: rgba($white, 0.9);
+      font-size: 1.05rem;
+    }
+  }
+
+  .subscribe-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 300px;
+    justify-content: flex-end;
+  }
+
+  .subscribe-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: $font-main;
+    background: $white;
+    color: $text-color;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    &::placeholder {
+      color: #999;
+    }
+  }
+
+  .btn--subscribe {
+    padding: 16px 32px;
+    background: $secondary-color;
+    color: $white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: $transition;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+      background: darken($secondary-color, 10%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+  }
+
+  .subscribe-message {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    animation: fadeInUp 0.3s ease;
+
+    &.success {
+      background: rgba(76, 175, 80, 0.9);
+      color: white;
+    }
+
+    &.error {
+      background: rgba(244, 67, 54, 0.9);
+      color: white;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 60px 0;
+
+    .subscribe-box {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .subscribe-form {
+      justify-content: center;
+    }
+
+    .subscribe-content {
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .subscribe-message {
+      position: relative;
+      bottom: auto;
+      margin-top: 15px;
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

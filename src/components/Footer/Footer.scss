@@ -1,0 +1,265 @@
+@use '../../styles/variables' as *;
+
+.footer {
+  background: linear-gradient(135deg, $secondary-color 0%, darken($secondary-color, 10%) 100%);
+  color: $white;
+  padding: 60px 0 30px;
+  margin-top: auto;
+
+  &__top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  &__col {
+    &--logo {
+      grid-column: span 1;
+      
+      @media (min-width: 992px) {
+        grid-column: span 1;
+      }
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: 700;
+
+    .logo-icon {
+      color: $primary-color;
+      font-size: 2.5rem;
+      line-height: 0;
+    }
+
+    .logo-text {
+      color: $white;
+    }
+  }
+
+  &__description {
+    color: rgba($white, 0.8);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+
+  &__social {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    background: rgba($white, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: $transition;
+
+    &:hover {
+      background: $primary-color;
+      transform: translateY(-3px);
+    }
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: $white;
+    position: relative;
+    padding-bottom: 10px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: $primary-color;
+      border-radius: 2px;
+    }
+  }
+
+  &__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    li {
+      a {
+        color: rgba($white, 0.8);
+        text-decoration: none;
+        transition: $transition;
+        font-size: 0.95rem;
+
+        &:hover {
+          color: $primary-color;
+          padding-left: 8px;
+        }
+      }
+    }
+  }
+
+  &__contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: rgba($white, 0.8);
+    font-size: 0.95rem;
+
+    .contact-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    a {
+      color: rgba($white, 0.8);
+      text-decoration: none;
+      transition: $transition;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+
+  &__divider {
+    height: 1px;
+    background: rgba($white, 0.1);
+    margin: 40px 0;
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  &__legal {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    p {
+      color: rgba($white, 0.6);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+  }
+
+  &__legal-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    a {
+      color: rgba($white, 0.6);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: $transition;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+
+  &__educational {
+    background: rgba($primary-color, 0.2);
+    border: 1px solid rgba($primary-color, 0.3);
+    border-radius: 10px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 600px;
+
+    .educational-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: rgba($white, 0.9);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin: 0;
+
+      strong {
+        color: $primary-color;
+      }
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 992px) {
+    &__top {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__col--logo {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 40px 0 20px;
+
+    &__top {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    &__col--logo {
+      grid-column: span 1;
+    }
+
+    &__bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    &__legal {
+      align-items: center;
+    }
+
+    &__legal-links {
+      justify-content: center;
+    }
+
+    &__educational {
+      text-align: left;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+@use 'variables' as *; // Единственная директива в начале
+
+// Больше нет @import url(...) для шрифтов!
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+// ... остальной код
+
+body {
+  font-family: $font-main;
+  color: $text-color;
+  background-color: $white;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: $primary-color;
+  color: $white;
+  border: none;
+  border-radius: $radius;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: $transition;
+
+  &:hover {
+    background-color: darken($primary-color, 10%);
+    transform: translateY(-2px);
+  }
+}

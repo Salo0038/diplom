@@ -1,0 +1,544 @@
+@use '../../styles/variables' as *;
+
+.news-page {
+  padding-top: 80px;
+}
+
+.news-hero {
+  background: linear-gradient(135deg, $secondary-color 0%, $primary-color 100%);
+  padding: 100px 0;
+  text-align: center;
+  color: $white;
+
+  &__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease;
+  }
+
+  &__subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+    animation: fadeInUp 0.8s ease 0.2s backwards;
+  }
+
+  @media (max-width: 768px) {
+    padding: 60px 0;
+    
+    &__title {
+      font-size: 2.5rem;
+    }
+    
+    &__subtitle {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+/* Search and Filter Section */
+.news-search-filter {
+  padding: 40px 0;
+  background: $white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 80px;
+  z-index: 100;
+
+  .search-filter-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .search-box {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: #999;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 18px 50px 18px 55px;
+      border: 2px solid #e0e0e0;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-family: $font-main;
+      transition: $transition;
+      background: $light-gray;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        background: $white;
+        box-shadow: 0 4px 20px rgba($primary-color, 0.15);
+      }
+
+      &::placeholder {
+        color: #999;
+      }
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: $primary-color;
+      color: $white;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: $transition;
+
+      &:hover {
+        background: darken($primary-color, 10%);
+        transform: translateY(-50%) scale(1.1);
+      }
+    }
+  }
+
+  .filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: $light-gray;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-family: $font-main;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: $text-color;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      background: $white;
+      border-color: $primary-color;
+      color: $primary-color;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba($primary-color, 0.2);
+    }
+
+    &--active {
+      background: $primary-color;
+      color: $white;
+      border-color: $primary-color;
+
+      &:hover {
+        background: darken($primary-color, 10%);
+      }
+    }
+
+    .filter-icon {
+      font-size: 1.1rem;
+    }
+
+    .filter-label {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1024px) {
+      padding: 10px 18px;
+      font-size: 0.85rem;
+
+      .filter-label {
+        display: none;
+      }
+
+      .filter-icon {
+        font-size: 1.3rem;
+      }
+    }
+  }
+
+  .search-results-info {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #666;
+
+    .results-count {
+      font-weight: 700;
+      color: $primary-color;
+      font-size: 1.2rem;
+      margin-right: 8px;
+    }
+
+    .results-text {
+      color: #888;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 30px 0;
+    top: 70px;
+
+    .search-filter-wrapper {
+      gap: 20px;
+    }
+  }
+}
+
+/* News Grid Section */
+.news-grid-section {
+  padding: 100px 0;
+  background: $light-gray;
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 80px 20px;
+    background: $white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+    .no-results-icon {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      color: $secondary-color;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .btn--reset {
+      background: $secondary-color;
+      
+      &:hover {
+        background: darken($secondary-color, 10%);
+      }
+    }
+  }
+}
+
+/* News Card */
+.news-card {
+  background: $white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: $transition;
+  animation: fadeInUp 0.5s ease backwards;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  &__image-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: $transition;
+
+    &:hover {
+      transform: scale(1.08);
+    }
+  }
+
+  &__category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $secondary-color;
+    white-space: nowrap;
+  }
+
+  &__content {
+    padding: 25px;
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+    color: #888;
+  }
+
+  &__date {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: $secondary-color;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    min-height: 55px;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  &__excerpt {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: transparent;
+    color: $primary-color;
+    border: 2px solid $primary-color;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: $transition;
+
+    &:hover {
+      background: $primary-color;
+      color: $white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba($primary-color, 0.3);
+    }
+
+    .arrow {
+      transition: $transition;
+    }
+
+    &:hover .arrow {
+      transform: translateX(5px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    &__image-wrapper {
+      height: 180px;
+    }
+
+    &__title {
+      font-size: 1.15rem;
+      min-height: auto;
+    }
+
+    &__content {
+      padding: 20px;
+    }
+  }
+}
+
+/* Pagination */
+.news-pagination {
+  padding: 60px 0;
+  background: $white;
+  text-align: center;
+
+  .btn--load-more {
+    padding: 16px 40px;
+    background: $secondary-color;
+    color: $white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: $transition;
+
+    &:hover {
+      background: darken($secondary-color, 10%);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba($secondary-color, 0.3);
+    }
+
+    .arrow {
+      transition: $transition;
+    }
+
+    &:hover .arrow {
+      transform: translateY(3px);
+    }
+  }
+}
+
+/* Subscribe Section */
+.news-subscribe {
+  padding: 80px 0;
+  background: linear-gradient(135deg, $primary-color 0%, darken($primary-color, 15%) 100%);
+
+  .subscribe-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .subscribe-content {
+    flex: 1;
+    min-width: 300px;
+
+    h2 {
+      font-size: 2rem;
+      color: $white;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: rgba($white, 0.9);
+      font-size: 1.05rem;
+    }
+  }
+
+  .subscribe-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 300px;
+    justify-content: flex-end;
+  }
+
+  .subscribe-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: $font-main;
+    background: $white;
+    color: $text-color;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    &::placeholder {
+      color: #999;
+    }
+  }
+
+  .btn--subscribe {
+    padding: 16px 32px;
+    background: $secondary-color;
+    color: $white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: $transition;
+    white-space: nowrap;
+
+    &:hover {
+      background: darken($secondary-color, 10%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 60px 0;
+
+    .subscribe-box {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .subscribe-form {
+      justify-content: center;
+    }
+
+    .subscribe-content {
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Анимация появления карточек */
+.news-card {
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+}

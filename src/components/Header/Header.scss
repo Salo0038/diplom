@@ -1,0 +1,268 @@
+@use '../../styles/variables' as *;
+
+.header {
+  background: $white;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 15px 0;
+  transition: $transition;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $secondary-color;
+    text-decoration: none !important; // Убираем подчеркивание
+    transition: $transition;
+
+    .logo-icon {
+      color: $primary-color;
+      font-size: 2.5rem;
+      line-height: 0;
+    }
+    
+    a {
+      text-decoration: none !important; // Убираем подчеркивание у ссылки
+      color: inherit;
+    }
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  .nav {
+    display: flex;
+    gap: 50px; // Увеличили расстояние (было 30px)
+    align-items: center;
+
+    &__link {
+      text-decoration: none !important; // Убираем подчеркивание
+      color: $secondary-color;
+      font-weight: 500;
+      transition: $transition;
+      position: relative;
+      padding: 5px 0;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: $primary-color;
+        transition: $transition;
+      }
+
+      &:hover {
+        color: $primary-color;
+
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+
+    // Мобильные действия в меню
+    &__mobile-actions {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      width: 100%;
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+
+        &--mobile-book {
+          background: $primary-color;
+          color: $white;
+
+          &:hover {
+            background: darken($primary-color, 10%);
+          }
+        }
+
+        &--mobile-profile {
+          background: $secondary-color;
+          color: $white;
+
+          &:hover {
+            background: darken($secondary-color, 10%);
+          }
+        }
+      }
+
+      @media (max-width: 1024px) {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: $white;
+      flex-direction: column;
+      padding: 20px;
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transform: translateY(-20px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+
+      &--active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__phone {
+    color: $secondary-color;
+    text-decoration: none;
+    font-weight: 600;
+    transition: $transition;
+    white-space: nowrap;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__btn {
+    padding: 12px 24px;
+    background: $primary-color;
+    color: $white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+    white-space: nowrap;
+
+    &:hover {
+      background: darken($primary-color, 10%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($primary-color, 0.3);
+    }
+
+    &--book {
+      background: $primary-color;
+
+      &:hover {
+        background: darken($primary-color, 10%);
+      }
+    }
+
+    &--profile {
+      background: $secondary-color;
+
+      &:hover {
+        background: darken($secondary-color, 10%);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      display: none;
+    }
+  }
+
+  .burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1001;
+
+    span {
+      width: 25px;
+      height: 3px;
+      background-color: $secondary-color;
+      border-radius: 2px;
+      transition: $transition;
+    }
+
+    @media (max-width: 1024px) {
+      display: flex;
+
+      &.active {
+        span:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        span:nth-child(2) {
+          opacity: 0;
+        }
+
+        span:nth-child(3) {
+          transform: rotate(-45deg) translate(7px, -6px);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    padding: 12px 0;
+
+    &__phone {
+      display: none;
+    }
+
+    &__btn {
+      display: none;
+    }
+  }
+}
+
+// Анимация бургера
+.burger {
+  &.active {
+    span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+  }
+}
